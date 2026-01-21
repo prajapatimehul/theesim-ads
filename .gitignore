@@ -1,0 +1,44 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Environment
+.env
+.env.local
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE/Editor
+.cursor/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# AI Agents
+.agent/
+.agents/
+.gemini/
+.opencode/
+
+# Sessions (generated content)
+sessions/
+
+# Output
+output/
+
+# Input videos (potentially large)
+Input/
+
+# Docs cache
+.docs/

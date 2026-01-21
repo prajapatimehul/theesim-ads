@@ -1,0 +1,174 @@
+{
+  "brand_name": "TheeSIM",
+  "tagline": "Your destination for quick and reliable eSIMs on the go",
+  "website": "https://theesim.io",
+  "description": "Digital sim cards at cost-saving data plans with local rates. High-Speed 4G LTE Internet, simple activation with QR code.",
+
+  "colors": {
+    "primary": {
+      "name": "TheeSIM Blue",
+      "hex": "#3357FF",
+      "rgb": "51, 87, 255",
+      "usage": "Primary brand color, CTAs, buttons, links"
+    },
+    "secondary": {
+      "name": "Deep Blue",
+      "hex": "#002DFF",
+      "rgb": "0, 45, 255",
+      "usage": "Accents, hover states, secondary buttons"
+    },
+    "accent": {
+      "name": "Success Green",
+      "hex": "#51B37F",
+      "rgb": "81, 179, 127",
+      "usage": "Success states, checkmarks, confirmations"
+    },
+    "background": {
+      "gradient_start": "#3357FF",
+      "gradient_end": "#7B2FFF",
+      "description": "Blue to purple gradient (matches logo)",
+      "usage": "Hero sections, headers, CTA backgrounds"
+    },
+    "neutral": {
+      "white": "#FFFFFF",
+      "light_gray": "#FDFDFD",
+      "medium_gray": "#EBEBEB",
+      "dark_gray": "#333333",
+      "shadow": "#A0A6BF"
+    }
+  },
+
+  "typography": {
+    "primary_font": "Poppins",
+    "secondary_font": "Roboto",
+    "display_font": "Montserrat",
+    "body_font": "Nunito",
+    "alternative": "Raleway",
+    "style": "Modern, clean, friendly, tech-forward"
+  },
+
+  "visual_style": {
+    "mood": ["Modern", "Trustworthy", "Travel-friendly", "Tech-savvy", "Affordable"],
+    "photography_style": "Bright, clean travel imagery with phones showing the app",
+    "icon_style": "Rounded, friendly, simple",
+    "animation_style": "Smooth transitions, subtle hover effects",
+    "logo_description": "Blue-to-purple gradient circle with white T shape"
+  },
+
+  "voice_and_tone": {
+    "personality": ["Helpful", "Clear", "Confident", "Friendly", "Reliable"],
+    "avoid": ["Jargon", "Pushy sales language", "Complicated terms", "Roaming fear-mongering"],
+    "key_messages": [
+      "Quick and reliable eSIMs on the go",
+      "Cost-saving data plans with local rates",
+      "High-Speed 4G LTE Internet",
+      "Simple activation with QR code",
+      "150+ countries covered",
+      "No roaming charges"
+    ]
+  },
+
+  "assets": {
+    "logos": {
+      "primary": "logos/theesim_logo.png",
+      "icon": "logos/theesim_icon.png",
+      "favicon": "logos/favicon.png"
+    },
+    "screenshots": {
+      "home": "screenshots/app_home.png",
+      "plans": "screenshots/app_plans.png",
+      "detail": "screenshots/app_detail.png",
+      "preview": "screenshots/home_preview.png"
+    },
+    "photos": {
+      "sim_cards": "photos/sim_cards.png",
+      "sim_card": "photos/sim_card.png",
+      "video_end_image": "photos/Video_End_Image.png"
+    },
+    "reference_images": {
+      "description": "Images for Veo 3.1 reference to ensure brand consistency",
+      "product": "logos/theesim_logo.png",
+      "app_interface": "screenshots/app_home.png"
+    },
+    "video_end_card": {
+      "path": "photos/Video_End_Image.png",
+      "description": "End card showing TheeSIM branding, phone mockup, eSIM cards, and CTA 'Visit Now at theesim.io'",
+      "usage": "Display at the end of all video ads for 2-3 seconds"
+    }
+  },
+
+  "video_guidelines": {
+    "aspect_ratios": ["9:16", "16:9", "1:1"],
+    "preferred_duration": "8-15 seconds for social media",
+    "intro_hook": "First 3 seconds must grab attention with travel scene",
+    "cta_position": "Last 3-5 seconds",
+    "text_overlay_style": {
+      "font": "Poppins Bold",
+      "color": "White (#FFFFFF)",
+      "shadow": "Dark drop shadow for readability",
+      "position": "Center or lower third",
+      "animation": "Pop-in or fade"
+    },
+    "music_style": "Upbeat, modern, travel-inspired, positive energy",
+    "color_usage": {
+      "backgrounds": "Use brand gradient (#3357FF to #7B2FFF)",
+      "text": "White on dark backgrounds, dark on light",
+      "cta_buttons": "Primary blue (#3357FF) or accent green (#51B37F)"
+    }
+  },
+
+  "competitors": {
+    "replace_brands": ["Airalo", "AeroLo", "Holafly", "Nomad", "eSIM.net"],
+    "note": "When copying competitor ads, replace these brand names with TheeSIM"
+  },
+
+  "text_animations": {
+    "default_style": "fade",
+    "hook_animation": "pop",
+    "cta_animation": "slide_up",
+    "animation_duration_ms": 300,
+    "available_animations": {
+      "fade": "Smooth fade in/out (\\fade ASS tag)",
+      "slide_up": "Slide up from below (\\move ASS tag)",
+      "slide_left": "Slide in from left (\\move ASS tag)",
+      "pop": "Scale bounce effect (\\t\\fscx\\fscy ASS tags)",
+      "none": "No animation, instant appear"
+    }
+  },
+
+  "phone_mockup": {
+    "add_glare": true,
+    "glare_opacity": 0.15,
+    "animation": "slide_in",
+    "animation_duration_ms": 500,
+    "position": "bottom-right",
+    "size_percent": 25,
+    "padding_percent": 5,
+    "show_time_start": 2.0,
+    "show_time_end": 6.0,
+    "available_animations": {
+      "slide_in": "Slide in from the right edge",
+      "fade": "Fade in gradually",
+      "pop": "Scale up with bounce",
+      "none": "No animation, instant appear"
+    },
+    "available_positions": ["bottom-right", "bottom-left", "center-right", "center-left"]
+  },
+
+  "ab_testing": {
+    "generate_hook_variations": true,
+    "hooks_per_style": 3,
+    "sound_off_optimization": true,
+    "hook_styles": {
+      "question": "Hooks that ask a relatable question (e.g., 'Tired of roaming fees?')",
+      "statistic": "Hooks with compelling numbers (e.g., 'Save up to 90%')",
+      "pain_point": "Hooks addressing a specific frustration (e.g., 'No signal abroad?')",
+      "curiosity": "Hooks that create intrigue (e.g., 'The travel hack airlines don't want you to know')"
+    },
+    "sound_off_requirements": {
+      "first_3_seconds_must_have_text": true,
+      "minimum_text_visibility_ms": 2000,
+      "auto_captions_style": "bold_bottom"
+    }
+  }
+}
