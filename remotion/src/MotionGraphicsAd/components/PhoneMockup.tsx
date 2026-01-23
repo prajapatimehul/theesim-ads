@@ -22,11 +22,12 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({
         position: "absolute",
         left: x,
         top: y,
-        transform: `rotate(${rotation}deg)`,
+        perspective: "1200px",
         opacity,
+        zIndex: 10,
       }}
     >
-      {/* iPhone frame */}
+      {/* iPhone frame with 3D tilt */}
       <div
         style={{
           width,
@@ -34,7 +35,9 @@ export const PhoneMockup: React.FC<PhoneMockupProps> = ({
           background: "#1a1a1a",
           borderRadius: 40,
           padding: 8,
-          boxShadow: "0 30px 60px rgba(0,0,0,0.4)",
+          boxShadow: "0 30px 60px rgba(0,0,0,0.4), -20px 20px 40px rgba(0,0,0,0.2)",
+          transform: `rotateY(-15deg) rotateX(5deg) rotate(${rotation}deg)`,
+          transformStyle: "preserve-3d",
         }}
       >
         {/* Screen */}

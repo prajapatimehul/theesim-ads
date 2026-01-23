@@ -17,7 +17,6 @@ import {
 import {
   ESIMCard,
   ChecklistItem,
-  CTAButton,
   Watermark,
   Footer,
   PhoneMockup,
@@ -61,11 +60,11 @@ export const MotionGraphicsAd: React.FC = () => {
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
   );
 
-  // Phone entrance from LEFT
+  // Phone entrance from LEFT - positioned more center to show cards behind
   const t1PhoneX = interpolate(
     frame,
     [FRAMES.transition1.phoneEntrance.start, FRAMES.transition1.phoneEntrance.end],
-    [-400, 80],  // Target position more to left to match reference
+    [-400, 320],  // Phone positioned center-left, cards visible on left
     {
       extrapolateLeft: "clamp",
       extrapolateRight: "clamp",
@@ -105,7 +104,7 @@ export const MotionGraphicsAd: React.FC = () => {
   const t2PhoneX = interpolate(
     frame,
     [FRAMES.transition2.phoneFade.start, FRAMES.transition2.phoneFade.end],
-    [80, -50],  // Start from Scene 2 position
+    [320, -50],  // Start from Scene 2 position
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
   );
 
@@ -115,6 +114,35 @@ export const MotionGraphicsAd: React.FC = () => {
     [FRAMES.transition2.fadeIn.start, FRAMES.transition2.fadeIn.end],
     [0, 1],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
+  );
+
+  // =====================
+  // CARD POSITION INTERPOLATIONS
+  // Smooth transitions between scenes
+  // =====================
+
+  // Scene positions
+  const scene1BackCard = { x: LAYOUT.backCard.x, y: LAYOUT.backCard.y, rotation: -25 };
+  const scene1FrontCard = { x: LAYOUT.frontCard.x, y: LAYOUT.frontCard.y, rotation: 12 };
+  const scene2BackCard = { x: -80, y: 120, rotation: -35 };
+  const scene2FrontCard = { x: 50, y: 320, rotation: -20 };
+  const scene3BackCard = { x: LAYOUT.backCard.x, y: LAYOUT.backCard.y + 90, rotation: -25 };
+  const scene3FrontCard = { x: LAYOUT.frontCard.x, y: LAYOUT.frontCard.y + 30, rotation: 12 };
+
+  // Interpolate card positions during T1 (Scene 1 -> Scene 2)
+  const t1CardProgress = interpolate(
+    frame,
+    [FRAMES.transition1.fadeIn.start, FRAMES.transition1.fadeIn.end],
+    [0, 1],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }
+  );
+
+  // Interpolate card positions during T2 (Scene 2 -> Scene 3)
+  const t2CardProgress = interpolate(
+    frame,
+    [FRAMES.transition2.fadeIn.start, FRAMES.transition2.fadeIn.end],
+    [0, 1],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }
   );
 
   // =====================
@@ -315,8 +343,15 @@ export const MotionGraphicsAd: React.FC = () => {
     } else {
       cardsOpacity = t1FadeIn;
     }
-  } else if (isScene2 || isTransition2) {
-    cardsOpacity = isTransition2 ? t2FadeOut : 1;
+  } else if (isScene2) {
+    cardsOpacity = 1;
+  } else if (isTransition2) {
+    // Fade out then back in (matching T1 pattern)
+    if (frame < FRAMES.transition2.fadeIn.start) {
+      cardsOpacity = t2FadeOut;
+    } else {
+      cardsOpacity = t2FadeIn;
+    }
   } else if (isScene3 || isTransition3) {
     cardsOpacity = isTransition3 ? t3FadeOut : 1;
   }
@@ -329,10 +364,60 @@ export const MotionGraphicsAd: React.FC = () => {
     phoneX = t1PhoneX;
   } else if (isScene2) {
     phoneOpacity = 1;
-    phoneX = 80;  // More to the left to match reference
+    phoneX = 320;  // Positioned center-left, cards visible behind on left
   } else if (isTransition2) {
     phoneOpacity = t2PhoneOpacity;
     phoneX = t2PhoneX;
+  }
+
+  // Calculate interpolated card positions
+  let backCardX = scene1BackCard.x;
+  let backCardY = scene1BackCard.y;
+  let backCardRotation = scene1BackCard.rotation;
+  let frontCardX = scene1FrontCard.x;
+  let frontCardY = scene1FrontCard.y;
+  let frontCardRotation = scene1FrontCard.rotation;
+
+  if (isScene1) {
+    // Scene 1: Default positions
+    backCardX = scene1BackCard.x;
+    backCardY = scene1BackCard.y;
+    backCardRotation = scene1BackCard.rotation;
+    frontCardX = scene1FrontCard.x;
+    frontCardY = scene1FrontCard.y;
+    frontCardRotation = scene1FrontCard.rotation;
+  } else if (isTransition1) {
+    // T1: Interpolate from Scene 1 to Scene 2
+    backCardX = interpolate(t1CardProgress, [0, 1], [scene1BackCard.x, scene2BackCard.x]);
+    backCardY = interpolate(t1CardProgress, [0, 1], [scene1BackCard.y, scene2BackCard.y]);
+    backCardRotation = interpolate(t1CardProgress, [0, 1], [scene1BackCard.rotation, scene2BackCard.rotation]);
+    frontCardX = interpolate(t1CardProgress, [0, 1], [scene1FrontCard.x, scene2FrontCard.x]);
+    frontCardY = interpolate(t1CardProgress, [0, 1], [scene1FrontCard.y, scene2FrontCard.y]);
+    frontCardRotation = interpolate(t1CardProgress, [0, 1], [scene1FrontCard.rotation, scene2FrontCard.rotation]);
+  } else if (isScene2) {
+    // Scene 2: Behind phone positions
+    backCardX = scene2BackCard.x;
+    backCardY = scene2BackCard.y;
+    backCardRotation = scene2BackCard.rotation;
+    frontCardX = scene2FrontCard.x;
+    frontCardY = scene2FrontCard.y;
+    frontCardRotation = scene2FrontCard.rotation;
+  } else if (isTransition2) {
+    // T2: Interpolate from Scene 2 to Scene 3
+    backCardX = interpolate(t2CardProgress, [0, 1], [scene2BackCard.x, scene3BackCard.x]);
+    backCardY = interpolate(t2CardProgress, [0, 1], [scene2BackCard.y, scene3BackCard.y]);
+    backCardRotation = interpolate(t2CardProgress, [0, 1], [scene2BackCard.rotation, scene3BackCard.rotation]);
+    frontCardX = interpolate(t2CardProgress, [0, 1], [scene2FrontCard.x, scene3FrontCard.x]);
+    frontCardY = interpolate(t2CardProgress, [0, 1], [scene2FrontCard.y, scene3FrontCard.y]);
+    frontCardRotation = interpolate(t2CardProgress, [0, 1], [scene2FrontCard.rotation, scene3FrontCard.rotation]);
+  } else if (isScene3 || isTransition3) {
+    // Scene 3: Final positions
+    backCardX = scene3BackCard.x;
+    backCardY = scene3BackCard.y;
+    backCardRotation = scene3BackCard.rotation;
+    frontCardX = scene3FrontCard.x;
+    frontCardY = scene3FrontCard.y;
+    frontCardRotation = scene3FrontCard.rotation;
   }
 
   // Background gradient for end card
@@ -372,19 +457,19 @@ export const MotionGraphicsAd: React.FC = () => {
           {/* Watermark */}
           <Watermark opacity={watermarkOpacity} />
 
-          {/* eSIM Cards - using LAYOUT positions scaled from 640x360 */}
+          {/* eSIM Cards - smooth position interpolation between scenes */}
           <ESIMCard
             variant="back"
-            x={isScene2 || isTransition2 ? LAYOUT.backCard.x - 30 : LAYOUT.backCard.x}
-            y={(isScene2 || isTransition2 ? LAYOUT.backCard.y + 150 : isScene3 || isTransition3 ? LAYOUT.backCard.y + 90 : LAYOUT.backCard.y) + cardY}
-            rotation={-25 + cardRotation}
+            x={backCardX}
+            y={backCardY + cardY}
+            rotation={backCardRotation + cardRotation}
             opacity={cardsOpacity}
           />
           <ESIMCard
             variant="front"
-            x={isScene2 || isTransition2 ? LAYOUT.frontCard.x - 30 : LAYOUT.frontCard.x}
-            y={(isScene2 || isTransition2 ? LAYOUT.frontCard.y + 90 : isScene3 || isTransition3 ? LAYOUT.frontCard.y + 30 : LAYOUT.frontCard.y) + cardY * 0.8}
-            rotation={12 + cardRotation * 0.7}
+            x={frontCardX}
+            y={frontCardY + cardY * 0.8}
+            rotation={frontCardRotation + cardRotation * 0.7}
             opacity={cardsOpacity}
           />
 
@@ -398,13 +483,13 @@ export const MotionGraphicsAd: React.FC = () => {
             />
           )}
 
-          {/* Search Bar (Scene 2 only) - positioned below checklist on white panel */}
+          {/* Search Bar (Scene 2 only) - positioned below checklist */}
           {(isScene2 || (isTransition1 && frame >= FRAMES.transition1.fadeIn.start)) && (
             <div
               style={{
                 position: "absolute",
                 left: LAYOUT.checklist.x,
-                top: 600,  // Below checklist
+                top: 680,  // Below checklist (adjusted for larger items)
                 opacity: isTransition1 ? t1FadeIn : isTransition2 ? t2FadeOut : 1,
               }}
             >
@@ -412,26 +497,26 @@ export const MotionGraphicsAd: React.FC = () => {
             </div>
           )}
 
-          {/* Headlines */}
-          {/* Scene 1 Headline - white text on blue, positioned using LAYOUT */}
+          {/* Headlines - consistent styling for all scenes */}
+          {/* Scene 1 Headline */}
           {(isScene1 || isTransition1) && (
             <div
               style={{
                 position: "absolute",
                 left: LAYOUT.headline.x,
                 top: LAYOUT.headline.y,
-                width: 700,
+                width: 750,
                 textAlign: "left",
-                opacity: 1,
+                opacity: isTransition1 ? t1FadeOut : 1,
               }}
             >
               <h1
                 style={{
                   color: COLORS.white,
-                  fontSize: 66,  // Adjusted to match reference
+                  fontSize: 72,
                   fontWeight: 800,
                   fontFamily: "Nunito, sans-serif",
-                  lineHeight: 1.15,
+                  lineHeight: 1.2,
                   margin: 0,
                 }}
               >
@@ -443,52 +528,25 @@ export const MotionGraphicsAd: React.FC = () => {
             </div>
           )}
 
-          {/* Scene 2 Headline - white text on blue */}
-          {(isScene2 || (isTransition1 && frame >= FRAMES.transition1.fadeIn.start + 9)) && !isTransition2 && !isScene3 && !isTransition3 && (
+          {/* Scene 2 Headline */}
+          {(isScene2 || (isTransition1 && frame >= FRAMES.transition1.fadeIn.start)) && !isScene3 && !isTransition3 && (
             <div
               style={{
                 position: "absolute",
                 left: LAYOUT.headline.x,
                 top: LAYOUT.headline.y,
-                width: 600,
+                width: 750,
                 textAlign: "left",
-                opacity: isTransition1 ? t1FadeIn : 1,
+                opacity: isTransition1 ? t1FadeIn : isTransition2 ? t2FadeOut : 1,
               }}
             >
               <h1
                 style={{
                   color: COLORS.white,
-                  fontSize: 54,
+                  fontSize: 72,
                   fontWeight: 800,
                   fontFamily: "Nunito, sans-serif",
-                  lineHeight: 1.15,
-                  margin: 0,
-                }}
-              >
-                {HEADLINES.scene2}
-              </h1>
-            </div>
-          )}
-
-          {/* Scene 2 Headline during T2 - fades out */}
-          {isTransition2 && (
-            <div
-              style={{
-                position: "absolute",
-                left: LAYOUT.headline.x,
-                top: LAYOUT.headline.y,
-                width: 600,
-                textAlign: "left",
-                opacity: t2FadeOut,
-              }}
-            >
-              <h1
-                style={{
-                  color: COLORS.white,
-                  fontSize: 54,
-                  fontWeight: 800,
-                  fontFamily: "Nunito, sans-serif",
-                  lineHeight: 1.15,
+                  lineHeight: 1.2,
                   margin: 0,
                 }}
               >
@@ -498,13 +556,13 @@ export const MotionGraphicsAd: React.FC = () => {
           )}
 
           {/* Scene 3 Headline */}
-          {(isScene3 || isTransition3 || (isTransition2 && frame >= FRAMES.transition2.fadeIn.start + 6)) && (
+          {(isScene3 || isTransition3 || (isTransition2 && frame >= FRAMES.transition2.fadeIn.start)) && (
             <div
               style={{
                 position: "absolute",
                 left: LAYOUT.headline.x,
                 top: LAYOUT.headline.y,
-                width: 700,
+                width: 750,
                 textAlign: "left",
                 opacity: isTransition2 ? t2FadeIn : isTransition3 ? t3FadeOut : 1,
               }}
@@ -512,10 +570,10 @@ export const MotionGraphicsAd: React.FC = () => {
               <h1
                 style={{
                   color: COLORS.white,
-                  fontSize: 48,
+                  fontSize: 72,
                   fontWeight: 800,
                   fontFamily: "Nunito, sans-serif",
-                  lineHeight: 1.15,
+                  lineHeight: 1.2,
                   margin: 0,
                 }}
               >
@@ -524,40 +582,30 @@ export const MotionGraphicsAd: React.FC = () => {
             </div>
           )}
 
-          {/* Checklists */}
-          {/* Scene 1 Checklist - positioned using LAYOUT */}
+          {/* Checklists - consistent positioning for all scenes */}
+          {/* Scene 1 Checklist */}
           {(isScene1 || isTransition1) && (
             <div
               style={{
                 position: "absolute",
                 left: LAYOUT.checklist.x,
                 top: LAYOUT.checklist.y,
+                opacity: isTransition1 ? t1FadeOut : 1,
               }}
             >
-              {CHECKLIST.scene1.map((item, index) => {
-                // Staggered fade out during T1
-                const checklistT1Opacity = isTransition1
-                  ? interpolate(
-                      frame,
-                      [249 + index * 3, 255 + index * 3],
-                      [1, 0],
-                      { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
-                    )
-                  : 1;
-                return (
-                  <ChecklistItem
-                    key={index}
-                    text={item}
-                    opacity={getScene1ChecklistOpacity(index) * checklistT1Opacity}
-                    y={getScene1ChecklistY(index)}
-                  />
-                );
-              })}
+              {CHECKLIST.scene1.map((item, index) => (
+                <ChecklistItem
+                  key={index}
+                  text={item}
+                  opacity={getScene1ChecklistOpacity(index)}
+                  y={getScene1ChecklistY(index)}
+                />
+              ))}
             </div>
           )}
 
-          {/* Scene 2 Checklist - white text on blue */}
-          {(isScene2 || (isTransition1 && frame >= FRAMES.transition1.fadeIn.start + 12)) && !isTransition3 && !isScene3 && (
+          {/* Scene 2 Checklist */}
+          {(isScene2 || (isTransition1 && frame >= FRAMES.transition1.fadeIn.start)) && !isScene3 && !isTransition3 && (
             <div
               style={{
                 position: "absolute",
@@ -578,7 +626,7 @@ export const MotionGraphicsAd: React.FC = () => {
           )}
 
           {/* Scene 3 Checklist */}
-          {(isScene3 || isTransition3 || (isTransition2 && frame >= FRAMES.transition2.fadeIn.start + 9)) && (
+          {(isScene3 || isTransition3 || (isTransition2 && frame >= FRAMES.transition2.fadeIn.start)) && (
             <div
               style={{
                 position: "absolute",
@@ -598,11 +646,8 @@ export const MotionGraphicsAd: React.FC = () => {
             </div>
           )}
 
-          {/* CTA Button */}
-          <CTAButton opacity={ctaOpacity} />
-
-          {/* Footer */}
-          <Footer opacity={footerOpacity} y={footerY} />
+          {/* Footer with CTA Button */}
+          <Footer opacity={footerOpacity} y={footerY} ctaOpacity={ctaOpacity} />
         </>
       )}
 

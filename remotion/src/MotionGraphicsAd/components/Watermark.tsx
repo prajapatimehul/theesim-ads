@@ -18,7 +18,7 @@ export const Watermark: React.FC<WatermarkProps> = ({ opacity }) => {
       <span
         style={{
           color: COLORS.white,
-          fontSize: 18,
+          fontSize: 26,
           fontWeight: 600,
           fontFamily: "Nunito, sans-serif",
           letterSpacing: 0.5,

@@ -37,19 +37,19 @@ export const ChecklistItem: React.FC<ChecklistItemProps> = ({
       style={{
         display: "flex",
         alignItems: "center",
-        gap: 18,
+        gap: 24,
         opacity,
         transform: `translateY(${y}px)`,
-        marginBottom: 30,
+        marginBottom: 45,
       }}
     >
-      <CheckmarkIcon size={36} dark={dark} />
+      <CheckmarkIcon size={42} dark={dark} />
       <span
         style={{
           color: dark ? "#1F2937" : COLORS.white,
-          fontSize: 30,
+          fontSize: 38,
           fontFamily: "Nunito, sans-serif",
-          fontWeight: 500,
+          fontWeight: 600,
         }}
       >
         {text}

@@ -53,9 +53,9 @@ export const ESIMCard: React.FC<ESIMCardProps> = ({
       <div
         style={{
           position: "absolute",
-          inset: 12,
+          inset: 15,
           border: `3px dashed ${COLORS.silver}`,
-          borderRadius: 18,
+          borderRadius: 20,
           opacity: 0.9,
         }}
       />
@@ -64,12 +64,12 @@ export const ESIMCard: React.FC<ESIMCardProps> = ({
       <div
         style={{
           position: "absolute",
-          left: 30,
-          top: 75,
-          width: 72,
-          height: 57,
+          left: 36,
+          top: 95,
+          width: 90,
+          height: 72,
           background: COLORS.gold,
-          borderRadius: 9,
+          borderRadius: 12,
           overflow: "hidden",
         }}
       >
@@ -99,10 +99,10 @@ export const ESIMCard: React.FC<ESIMCardProps> = ({
         <div
           style={{
             position: "absolute",
-            top: 9,
-            left: 9,
-            right: 9,
-            bottom: 9,
+            top: 10,
+            left: 10,
+            right: 10,
+            bottom: 10,
             border: `3px solid ${COLORS.goldDark}`,
             borderRadius: 6,
             opacity: 0.3,
@@ -114,10 +114,10 @@ export const ESIMCard: React.FC<ESIMCardProps> = ({
       <div
         style={{
           position: "absolute",
-          left: 120,
-          top: 42,
+          left: 150,
+          top: 52,
           color: COLORS.white,
-          fontSize: 24,
+          fontSize: 30,
           fontWeight: 500,
           fontFamily: "Nunito, sans-serif",
           whiteSpace: "nowrap",
@@ -130,10 +130,10 @@ export const ESIMCard: React.FC<ESIMCardProps> = ({
       <div
         style={{
           position: "absolute",
-          left: 120,
-          top: 100,
+          left: 150,
+          top: 125,
           color: COLORS.white,
-          fontSize: 45,
+          fontSize: 56,
           fontWeight: 700,
           fontFamily: "Nunito, sans-serif",
           whiteSpace: "nowrap",
@@ -146,9 +146,9 @@ export const ESIMCard: React.FC<ESIMCardProps> = ({
       <WifiIcon
         style={{
           position: "absolute",
-          right: 36,
-          top: 36,
-          transform: "scale(1.5)",
+          right: 42,
+          top: 42,
+          transform: "scale(1.8)",
         }}
       />
     </div>

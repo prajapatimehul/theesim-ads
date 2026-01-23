@@ -17,7 +17,7 @@ export const COLORS = {
 // Video Configuration
 export const VIDEO_CONFIG = {
   fps: 30,
-  durationInFrames: 857,
+  durationInFrames: 994,  // Extended end card (2x duration)
   width: 1920,
   height: 1080,
 };
@@ -28,14 +28,14 @@ export const FRAMES = {
   scene1: {
     start: 0,
     end: 243,
-    watermarkFadeIn: { start: 0, end: 20 },
-    cardsEntrance: { start: 9, end: 30 },
-    headlineType: { start: 15, end: 90 },
-    checklistItem1: { start: 60, end: 75 },
-    checklistItem2: { start: 75, end: 90 },
-    checklistItem3: { start: 90, end: 105 },
-    ctaFadeIn: { start: 105, end: 120 },
-    footerFadeIn: { start: 120, end: 135 },
+    watermarkFadeIn: { start: 0, end: 15 },
+    cardsEntrance: { start: 0, end: 20 },
+    headlineType: { start: 0, end: 75 },
+    checklistItem1: { start: 45, end: 60 },
+    checklistItem2: { start: 60, end: 75 },
+    checklistItem3: { start: 75, end: 90 },
+    ctaFadeIn: { start: 90, end: 105 },
+    footerFadeIn: { start: 105, end: 120 },
   },
 
   // Transition 1: Scene 1 → Scene 2 (8.1s - 9.7s)
@@ -81,10 +81,10 @@ export const FRAMES = {
     logoFadeIn: { start: 708, end: 714 },
   },
 
-  // Scene 4: End Card (24.0s - 28.5s)
+  // Scene 4: End Card (24.0s - 33.1s) - 2x duration
   scene4: {
     start: 720,
-    end: 857,
+    end: 994,
     taglineStart: 714,
   },
 };
@@ -139,29 +139,28 @@ export const ANIMATION = {
   checklistStagger: 15, // frames between items
 };
 
-// Component dimensions (scaled 3x from 640x360 reference)
+// Component dimensions - larger to match MeSIM reference
 export const DIMENSIONS = {
   esimCard: {
-    width: 390,    // ~130px at 640x360 * 3
-    height: 240,   // ~80px at 640x360 * 3
+    width: 480,    // Larger cards
+    height: 300,   // Larger cards
   },
   phone: {
-    width: 300,    // ~100px at 640x360 * 3
-    height: 540,   // ~180px at 640x360 * 3
+    width: 340,    // Larger phone
+    height: 600,   // Larger phone
   },
 };
 
-// Layout positions (scaled 3x from 640x360 reference)
+// Layout positions - adjusted to reduce empty space
 export const LAYOUT = {
-  // Scene 1 positions (measured more precisely from reference)
-  watermark: { x: 54, y: 36 },           // (18, 12) * 3
-  backCard: { x: 45, y: 150 },           // More left, slightly lower
-  frontCard: { x: 180, y: 330 },         // More left
-  headline: { x: 810, y: 105 },          // Slightly adjusted
-  checklist: { x: 810, y: 390 },         // Aligned with headline
-  cta: { x: 54, y: 855 },                // Adjusted
-  footer: { height: 0 },                 // No white footer bar
+  watermark: { x: 54, y: 48 },
+  backCard: { x: 30, y: 100 },           // Cards positioned more prominently
+  frontCard: { x: 150, y: 280 },
+  headline: { x: 700, y: 100 },          // Moved left, reduced gap
+  checklist: { x: 700, y: 380 },         // Closer to headline
+  cta: { x: 54, y: 855 },
+  footer: { height: 0 },
   // Scene 2 specific
-  phone: { x: 210, y: 90 },
-  searchBar: { x: 810, y: 600 },         // Aligned with checklist x
+  phone: { x: 60, y: 120 },
+  searchBar: { x: 700, y: 620 },
 };
