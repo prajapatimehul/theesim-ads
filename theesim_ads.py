@@ -341,7 +341,7 @@ def load_brand_config() -> dict:
     return {}
 
 
-def generate_clean_video(prompt: str, output_path: Path, duration: int = 8) -> Optional[Path]:
+def generate_clean_video(prompt: str, output_path: Path, duration: int = 8, aspect_ratio: str = "9:16") -> Optional[Path]:
     """Generate clean video with Veo 3.1"""
     from google import genai
     from google.genai import types
@@ -353,7 +353,7 @@ def generate_clean_video(prompt: str, output_path: Path, duration: int = 8) -> O
 CRITICAL: No text, no subtitles, no captions, no watermarks. Clean video only."""
 
     config = types.GenerateVideosConfig(
-        aspect_ratio="9:16",
+        aspect_ratio=aspect_ratio,
         number_of_videos=1,
         duration_seconds=duration,
         person_generation="allow_all",
@@ -568,9 +568,9 @@ def generate_video(prompt_path: str, output_dir: str = None) -> Optional[Path]:
     check_dependencies()
 
     # Step 1: Generate clean video with Veo 3.1
-    print("\n[1/2] Generating clean video with Veo 3.1...")
+    print(f"\n[1/2] Generating clean video with Veo 3.1 ({config.aspect_ratio})...")
     clean_video = out_dir / f"{base_name}_clean.mp4"
-    result = generate_clean_video(config.veo_prompt, clean_video, config.duration)
+    result = generate_clean_video(config.veo_prompt, clean_video, config.duration, config.aspect_ratio)
     if not result:
         print("  Error: Video generation failed")
         return None

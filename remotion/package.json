@@ -1,23 +1,34 @@
 {
   "name": "theesim-ads-remotion",
   "version": "1.0.0",
-  "description": "Remotion post-production for TheeSIM video ads",
+  "description": "Remotion video ads for TheeSIM",
   "scripts": {
-    "studio": "remotion studio",
-    "render": "remotion render",
-    "build": "remotion bundle"
+    "start": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "build": "remotion render src/index.ts Ad01_GlobePulse out/Ad01_GlobePulse.mp4",
+    "build:all": "npm run build:ad01 && npm run build:ad02 && npm run build:ad03 && npm run build:ad04 && npm run build:ad05 && npm run build:ad06 && npm run build:ad07 && npm run build:ad08 && npm run build:ad09 && npm run build:ad10",
+    "build:ad01": "remotion render src/index.ts Ad01_GlobePulse out/Ad01_GlobePulse.mp4",
+    "build:ad02": "remotion render src/index.ts Ad02_SpeedLines out/Ad02_SpeedLines.mp4",
+    "build:ad03": "remotion render src/index.ts Ad03_SimCardStack out/Ad03_SimCardStack.mp4",
+    "build:ad04": "remotion render src/index.ts Ad04_TravelMontage out/Ad04_TravelMontage.mp4",
+    "build:ad05": "remotion render src/index.ts Ad05_NeonCircuit out/Ad05_NeonCircuit.mp4",
+    "build:ad06": "remotion render src/index.ts Ad06_OrganicFlow out/Ad06_OrganicFlow.mp4",
+    "build:ad07": "remotion render src/index.ts Ad07_SplitScreen out/Ad07_SplitScreen.mp4",
+    "build:ad08": "remotion render src/index.ts Ad08_KineticTypography out/Ad08_KineticTypography.mp4",
+    "build:ad09": "remotion render src/index.ts Ad09_WorldMapConnect out/Ad09_WorldMapConnect.mp4",
+    "build:ad10": "remotion render src/index.ts Ad10_CountdownTimer out/Ad10_CountdownTimer.mp4"
   },
   "dependencies": {
-    "@remotion/cli": "^4.0.0",
-    "@remotion/google-fonts": "^4.0.0",
-    "@remotion/media": "^4.0.0",
+    "@remotion/cli": "^4.0.409",
+    "@remotion/google-fonts": "^4.0.409",
+    "@remotion/lottie": "^4.0.409",
+    "@remotion/media": "^4.0.409",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "remotion": "^4.0.0"
+    "remotion": "^4.0.409"
   },
   "devDependencies": {
     "@types/react": "^18.2.0",
-    "@types/node": "^20.0.0",
     "typescript": "^5.0.0"
   }
 }

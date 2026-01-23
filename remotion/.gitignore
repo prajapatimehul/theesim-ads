@@ -1,7 +1,0 @@
-node_modules/
-dist/
-out/
-.remotion/
-render_config.json
-public/input_video.mp4
-*.log

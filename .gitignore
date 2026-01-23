@@ -42,3 +42,6 @@ Input/
 
 # Docs cache
 .docs/
+# Remotion
+remotion/node_modules/
+remotion/out/
