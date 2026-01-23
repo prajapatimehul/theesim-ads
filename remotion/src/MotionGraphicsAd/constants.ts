@@ -142,25 +142,25 @@ export const ANIMATION = {
 // Component dimensions - larger to match MeSIM reference
 export const DIMENSIONS = {
   esimCard: {
-    width: 480,    // Larger cards
-    height: 300,   // Larger cards
+    width: 520,    // Larger cards - matching MeSIM
+    height: 330,   // Larger cards - matching MeSIM
   },
   phone: {
-    width: 340,    // Larger phone
-    height: 600,   // Larger phone
+    width: 340,    // Phone with scan to activate screen
+    height: 700,   // Taller to show full content
   },
 };
 
 // Layout positions - adjusted to reduce empty space
 export const LAYOUT = {
   watermark: { x: 54, y: 48 },
-  backCard: { x: 30, y: 100 },           // Cards positioned more prominently
-  frontCard: { x: 150, y: 280 },
-  headline: { x: 700, y: 100 },          // Moved left, reduced gap
-  checklist: { x: 700, y: 380 },         // Closer to headline
+  backCard: { x: 10, y: 140 },           // Added top margin
+  frontCard: { x: 130, y: 330 },         // Added top margin
+  headline: { x: 720, y: 100 },          // Adjusted for larger cards
+  checklist: { x: 720, y: 380 },         // Closer to headline
   cta: { x: 54, y: 855 },
   footer: { height: 0 },
   // Scene 2 specific
-  phone: { x: 60, y: 120 },
-  searchBar: { x: 700, y: 620 },
+  phone: { x: 60, y: 100 },
+  searchBar: { x: 720, y: 620 },
 };

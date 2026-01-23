@@ -79,32 +79,32 @@ export const Scene4_EndCard: React.FC<Scene4Props> = ({
         justifyContent: "center",
       }}
     >
-      {/* Logo */}
+      {/* Logo - 4x bigger */}
       <div
         style={{
           transform: `scale(${logoScale})`,
           opacity: logoOpacity,
-          marginBottom: 40,
+          marginBottom: 60,
         }}
       >
         <Img
           src={staticFile("theesim-logo-white.svg")}
           style={{
-            width: 300,
+            width: 600,
             height: "auto",
           }}
         />
       </div>
 
-      {/* Tagline - letter by letter */}
+      {/* Tagline - letter by letter - 4x bigger */}
       <div
         style={{
           color: COLORS.white,
-          fontSize: 32,
+          fontSize: 64,
           fontWeight: 500,
           fontFamily: "Nunito, sans-serif",
-          letterSpacing: 1,
-          minHeight: 40,
+          letterSpacing: 2,
+          minHeight: 80,
         }}
       >
         {displayText}

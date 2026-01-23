@@ -73,13 +73,20 @@ export const Footer: React.FC<FooterProps> = ({ opacity, y, ctaOpacity = 1 }) =>
           www.theesim.io
         </span>
 
-        {/* Network icon */}
-        <svg width="60" height="60" viewBox="0 0 28 28" fill="none">
-          <circle cx="14" cy="7" r="3" fill={COLORS.white} />
-          <circle cx="7" cy="19" r="3" fill={COLORS.white} />
-          <circle cx="21" cy="19" r="3" fill={COLORS.white} />
-          <line x1="14" y1="10" x2="8" y2="17" stroke={COLORS.white} strokeWidth="1.5" />
-          <line x1="14" y1="10" x2="20" y2="17" stroke={COLORS.white} strokeWidth="1.5" />
+        {/* Network connectivity icon - matching MeSIM style */}
+        <svg width="70" height="60" viewBox="0 0 40 34" fill="none">
+          {/* Central node */}
+          <circle cx="20" cy="17" r="4" fill={COLORS.white} />
+          {/* Top right node */}
+          <circle cx="34" cy="8" r="3" fill={COLORS.white} />
+          {/* Bottom right node */}
+          <circle cx="34" cy="26" r="3" fill={COLORS.white} />
+          {/* Left node */}
+          <circle cx="6" cy="17" r="3" fill={COLORS.white} />
+          {/* Connection lines */}
+          <line x1="24" y1="15" x2="31" y2="10" stroke={COLORS.white} strokeWidth="1.5" />
+          <line x1="24" y1="19" x2="31" y2="24" stroke={COLORS.white} strokeWidth="1.5" />
+          <line x1="16" y1="17" x2="9" y2="17" stroke={COLORS.white} strokeWidth="1.5" />
         </svg>
 
         {/* Tagline */}

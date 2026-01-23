@@ -121,13 +121,13 @@ export const MotionGraphicsAd: React.FC = () => {
   // Smooth transitions between scenes
   // =====================
 
-  // Scene positions
+  // Scene positions - adjusted for larger cards
   const scene1BackCard = { x: LAYOUT.backCard.x, y: LAYOUT.backCard.y, rotation: -25 };
   const scene1FrontCard = { x: LAYOUT.frontCard.x, y: LAYOUT.frontCard.y, rotation: 12 };
-  const scene2BackCard = { x: -80, y: 120, rotation: -35 };
-  const scene2FrontCard = { x: 50, y: 320, rotation: -20 };
-  const scene3BackCard = { x: LAYOUT.backCard.x, y: LAYOUT.backCard.y + 90, rotation: -25 };
-  const scene3FrontCard = { x: LAYOUT.frontCard.x, y: LAYOUT.frontCard.y + 30, rotation: 12 };
+  const scene2BackCard = { x: -100, y: 160, rotation: -35 };
+  const scene2FrontCard = { x: 30, y: 360, rotation: -20 };
+  const scene3BackCard = { x: LAYOUT.backCard.x, y: LAYOUT.backCard.y + 60, rotation: -25 };
+  const scene3FrontCard = { x: LAYOUT.frontCard.x, y: LAYOUT.frontCard.y, rotation: 12 };
 
   // Interpolate card positions during T1 (Scene 1 -> Scene 2)
   const t1CardProgress = interpolate(
@@ -328,6 +328,7 @@ export const MotionGraphicsAd: React.FC = () => {
   }
 
   // Cards opacity and entrance
+  // Cards are hidden during Scene 2 (phone mockup scene) - only phone visible
   let cardsOpacity = 0;
   if (isScene1) {
     cardsOpacity = interpolate(
@@ -337,21 +338,14 @@ export const MotionGraphicsAd: React.FC = () => {
       { extrapolateRight: "clamp" }
     );
   } else if (isTransition1) {
-    // Fade out then back in
-    if (frame < FRAMES.transition1.fadeIn.start) {
-      cardsOpacity = t1FadeOut;
-    } else {
-      cardsOpacity = t1FadeIn;
-    }
+    // Fade out cards completely during transition to Scene 2
+    cardsOpacity = t1FadeOut;
   } else if (isScene2) {
-    cardsOpacity = 1;
+    // No cards in Scene 2 - only phone is visible
+    cardsOpacity = 0;
   } else if (isTransition2) {
-    // Fade out then back in (matching T1 pattern)
-    if (frame < FRAMES.transition2.fadeIn.start) {
-      cardsOpacity = t2FadeOut;
-    } else {
-      cardsOpacity = t2FadeIn;
-    }
+    // Fade cards back in for Scene 3
+    cardsOpacity = t2FadeIn;
   } else if (isScene3 || isTransition3) {
     cardsOpacity = isTransition3 ? t3FadeOut : 1;
   }
@@ -361,13 +355,27 @@ export const MotionGraphicsAd: React.FC = () => {
   let phoneX = -400;
   if (isTransition1) {
     phoneOpacity = frame >= FRAMES.transition1.phoneEntrance.start ? t1FadeIn : 0;
-    phoneX = t1PhoneX;
+    phoneX = interpolate(
+      frame,
+      [FRAMES.transition1.phoneEntrance.start, FRAMES.transition1.phoneEntrance.end],
+      [-400, 180],  // Phone centered on left side
+      {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+        easing: Easing.out(Easing.cubic),
+      }
+    );
   } else if (isScene2) {
     phoneOpacity = 1;
-    phoneX = 320;  // Positioned center-left, cards visible behind on left
+    phoneX = 180;  // Centered on left side, no cards behind
   } else if (isTransition2) {
     phoneOpacity = t2PhoneOpacity;
-    phoneX = t2PhoneX;
+    phoneX = interpolate(
+      frame,
+      [FRAMES.transition2.phoneFade.start, FRAMES.transition2.phoneFade.end],
+      [180, -50],
+      { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
+    );
   }
 
   // Calculate interpolated card positions
@@ -662,25 +670,25 @@ export const MotionGraphicsAd: React.FC = () => {
             opacity: endCardOpacity,
           }}
         >
-          {/* Logo */}
+          {/* Logo - 4x bigger */}
           <Img
             src={staticFile("theesim-logo-white.svg")}
             style={{
-              width: 300,
+              width: 600,
               height: "auto",
-              marginBottom: 40,
+              marginBottom: 60,
             }}
           />
 
-          {/* Tagline - letter by letter */}
+          {/* Tagline - letter by letter - 4x bigger */}
           <div
             style={{
               color: COLORS.white,
-              fontSize: 32,
+              fontSize: 64,
               fontWeight: 500,
               fontFamily: "Nunito, sans-serif",
-              letterSpacing: 1,
-              minHeight: 40,
+              letterSpacing: 2,
+              minHeight: 80,
             }}
           >
             {taglineDisplayText}
