@@ -6,6 +6,7 @@ import {
   AbsoluteFill,
   Img,
   staticFile,
+  Audio,
 } from "remotion";
 import { loadFont } from "@remotion/google-fonts/Nunito";
 import {
@@ -442,6 +443,9 @@ export const MotionGraphicsAd: React.FC = () => {
         fontFamily,
       }}
     >
+      {/* Voiceover Audio */}
+      <Audio src={staticFile("theesim_voiceover.mp3")} />
+
       {/* Blue background */}
       <AbsoluteFill
         style={{
